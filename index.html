@@ -1,176 +1,80 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-br">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>FitDesk — Painel de Treinos</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FitDesk</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div class="app">
-    <aside class="sidebar" aria-label="Menu principal">
-      <div class="brand">
-        <div class="logo" aria-hidden="true">
-          <!-- geometric dumbbell -->
-          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect x="1" y="10" width="4" height="4" rx="1" fill="#071021"/>
-            <rect x="19" y="10" width="4" height="4" rx="1" fill="#071021"/>
-            <rect x="5" y="9.25" width="14" height="5.5" rx="2.25" fill="#071021"/>
-          </svg>
-        </div>
-        <div class="brand-text">
-          <strong>FitDesk</strong>
-          <small>Planeje. Treine. Progrida.</small>
-        </div>
-      </div>
+  <header>
+    <h1>🏋️‍♀️ FitDesk</h1>
+  </header>
 
-      <nav class="menu">
-        <button class="menu-item active" data-target="dashboard">Dashboard</button>
-        <button class="menu-item" data-target="agendar">Agendar Treino</button>
-        <button class="menu-item" data-target="planos">Planos</button>
-        <button class="menu-item" data-target="historico">Histórico</button>
-      </nav>
+  <nav>
+    <button onclick="abrirLogin()">Entrar</button>
+    <a href="#dashboard">Dashboard</a>
+  </nav>
 
-      <div class="sidebar-footer">
-        <button class="btn" onclick="abrirLogin()">Entrar</button>
-        <small class="muted">Protótipo • Sprint 1</small>
-      </div>
-    </aside>
+  <main>
+    <section id="login-section">
+      <!-- Modal de login -->
+      <dialog id="modalLogin">
+        <form id="loginForm" method="dialog">
+          <h2>Entrar</h2>
+          <label>Email</label>
+          <input type="email" placeholder="Digite seu email" required />
+          <label>Senha</label>
+          <input type="password" placeholder="Digite sua senha" required />
+          <menu>
+            <button type="submit">Entrar</button>
+          </menu>
+        </form>
+      </dialog>
+    </section>
 
-    <main class="main">
-      <header class="topbar">
-        <div class="search">
-          <input id="searchInput" placeholder="Pesquisar treino, plano ou data..." />
-        </div>
-        <div class="top-actions">
-          <button class="icon-btn" title="Notificações">🔔</button>
-          <button class="icon-btn" title="Perfil">👤</button>
-        </div>
-      </header>
+    <section id="dashboard">
+      <h2>Agendar treino</h2>
+      <form id="formAgendar">
+        <label for="treinoSelect">Tipo de treino:</label>
+        <select id="treinoSelect">
+          <option value="">Selecione</option>
+          <option value="Musculação">Musculação</option>
+          <option value="Cardio">Cardio</option>
+          <option value="Yoga">Yoga</option>
+          <option value="Pilates">Pilates</option>
+        </select>
 
-      <section id="dashboard" class="page active container">
-        <div class="panel grid-3">
-          <div class="widget">
-            <h4>Próximo treino</h4>
-            <p id="proximoTreino" class="muted">Nenhum treino agendado</p>
-          </div>
-          <div class="widget">
-            <h4>Meta semanal</h4>
-            <p class="muted">3 treinos • 45–60 min</p>
-          </div>
-          <div class="widget">
-            <h4>Consistência</h4>
-            <p class="muted">0 dias consecutivos</p>
-          </div>
-        </div>
+        <label for="dataInput">Data:</label>
+        <input type="date" id="dataInput" />
 
-        <div class="panel split">
-          <div class="left">
-            <div class="card">
-              <div class="card-head">
-                <h3>Agenda</h3>
-                <p class="muted">Seus treinos programados</p>
-              </div>
-              <div id="minhasReservas" class="reservas-list">
-                <!-- itens adicionados via JS -->
-              </div>
-            </div>
-          </div>
+        <label for="inicioInput">Início:</label>
+        <input type="time" id="inicioInput" />
 
-          <aside class="right">
-            <div class="card sticky-card">
-              <h3>Agendar treino</h3>
-              <form id="formAgendar" class="form" autocomplete="off">
-                <label class="field">
-                  <span class="label">Plano / Treino</span>
-                  <select id="treinoSelect" required>
-                    <option value="">— selecione —</option>
-                    <option>Full Body</option>
-                    <option>Força (Upper/Lower)</option>
-                    <option>HIIT</option>
-                    <option>Mobilidade</option>
-                  </select>
-                </label>
+        <label for="fimInput">Fim:</label>
+        <input type="time" id="fimInput" />
 
-                <div class="row">
-                  <label class="field">
-                    <span class="label">Data</span>
-                    <input id="dataInput" type="date" required />
-                  </label>
+        <label for="obsInput">Observações:</label>
+        <textarea id="obsInput" rows="3" placeholder="Observações opcionais"></textarea>
 
-                  <label class="field">
-                    <span class="label">Início</span>
-                    <input id="inicioInput" type="time" required />
-                  </label>
-
-                  <label class="field">
-                    <span class="label">Fim</span>
-                    <input id="fimInput" type="time" required />
-                  </label>
-                </div>
-
-                <label class="field">
-                  <span class="label">Observação (opcional)</span>
-                  <input id="obsInput" type="text" placeholder="Ex: focar em pernas" />
-                </label>
-
-                <div class="form-row">
-                  <button type="submit" class="btn btn-primary full">Salvar agendamento</button>
-                </div>
-              </form>
-              <p class="muted small">Agendamentos são salvos localmente (localStorage) — integração futura com API.</p>
-            </div>
-          </aside>
-        </div>
-      </section>
-
-      <!-- páginas ocultas (esqueleto) -->
-      <section id="agendar" class="page container">
-        <div class="card">
-          <h3>Agendar — visão completa</h3>
-          <p class="muted">Use o formulário rápido à direita do Dashboard para criar um agendamento rápido.</p>
-        </div>
-      </section>
-
-      <section id="planos" class="page container">
-        <div class="card">
-          <h3>Planos</h3>
-          <p class="muted">Exemplos de planos e templates (placeholder).</p>
-        </div>
-      </section>
-
-      <section id="historico" class="page container">
-        <div class="card">
-          <h3>Histórico</h3>
-          <p class="muted">Registro de treinos completados (placeholder).</p>
-        </div>
-      </section>
-
-      <footer class="footer">
-        <div class="container footer-inner">
-          <div>FitDesk • Protótipo UI</div>
-          <div class="muted">Feito para testar fluxo de agendamento</div>
-        </div>
-      </footer>
-    </main>
-  </div>
-
-  <!-- modal login -->
-  <dialog id="modalLogin">
-    <div class="modal-inner">
-      <h3>Entrar</h3>
-      <p class="muted">Protótipo — autenticação simulada</p>
-      <form method="dialog" id="loginForm">
-        <label class="field"><span class="label">Email</span><input type="email" required /></label>
-        <label class="field"><span class="label">Senha</span><input type="password" required /></label>
-        <div class="form-row" style="justify-content:flex-end;">
-          <button class="btn" value="cancel">Cancelar</button>
-          <button class="btn btn-primary" value="entrar">Entrar</button>
-        </div>
+        <button type="submit">Agendar</button>
       </form>
-    </div>
-  </dialog>
+
+      <h3>Próximo treino:</h3>
+      <p id="proximoTreino">Nenhum treino agendado</p>
+
+      <h3>Minhas reservas:</h3>
+      <ul id="minhasReservas"></ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>FitDesk © 2025</p>
+  </footer>
 
   <script src="script.js"></script>
+  <div id="toast-container"></div>
+<script src="script.js"></script>
+
 </body>
 </html>
